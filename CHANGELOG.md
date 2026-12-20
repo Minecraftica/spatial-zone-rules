@@ -1,5 +1,23 @@
 # Changelog
 
+## `v0.1.0-beta.2` (2026-12-20)
+
+Major built-in UI polish & localization release across **MC 1.20.1** and **MC 1.21.1**.
+
+### Highlights
+- **Obsidian Precision Config Screen Upgrade (`ZoneControllerConfigScreen`)**:
+  - Replaced vanilla sliders with custom `ObsidianSlider` controls (left caption, right tabular value, colored bottom progress rail + white pip, zero thumb-over-text overlap).
+  - Added an **interactive inline RGB Color Picker** for `COLOR_RGB` fields (such as ambient fog color) with live `#RRGGBB (R, G, B)` banner preview, dedicated R/G/B colored sliders, and 6 curated quick swatches.
+  - Polished active tab contextual accent underlines, centered pagination (`page / total`), and compact Scale 3 (`427×240`) layout clearing the vanilla hotbar cleanly.
+- **100% Bilingual Localization (`en_us` / `zh_cn`)**:
+  - Localized all bounds steppers, all 24 built-in rule module fields, enum option values, and compact 3D floating zone badges (`ZoneBoundsVisualizer`), and automatically hide 3D badges while modal screens are open.
+- **Mods List Config Hook & Keybindings**:
+  - Added `ZoneRulesClientSettingsScreen` accessible directly from the Forge (`1.20.1`) / NeoForge (`1.21.1`) Mods List Config button, plus assignable keybinds (`Cycle Bounds Preview`, `Open Display Settings`).
+- **L5 Graphical Client Verification**:
+  - Verified all 7 UI screens and 3D wireframes in a live MC `1.21.1` graphical client at both Scale 2 and Scale 3 (`PASS`, 0 critical/high defects), plus verified `MC 1.20.1` 17-mod co-load with `minecraftica_collapse 0.1.0-beta.2`.
+
+---
+
 ## `v0.1.0-beta.1` (2026-12-20)
 
 First public beta release of **Spatial Zone Rules Engine** (`minecraftica_zone_rules`) for **MC 1.20.1** and **MC 1.21.1**.
