@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.0-beta.3 (2026-12-21)
+
+### Highlights / 更新亮点
+- **MC 26.3 Standalone Zero-Dep Support (NeoForge 26.3.0.102 · Java 25)**: Official standalone single JAR (minecraftica_zone_rules-0.1.0-beta.3+mc26.3-neoforge.jar) and MC 26.3 starter example datapack verified with real FML packaged-JAR server smoke (6/6 checks PASS, zero KFF / zero external Kotlin).
+- **Default Room-Aligned Box Volume + One-Click Box/Sphere Toggle (1.20.1 / 1.21.1 / 26.3)**: Both Scene Zone Controller and Domain Rule Core now default to room-aligned rectangular Box volumes (halfX / halfY / halfZ) with instant in-UI switching to Sphere (adius) and protocol v2 network sync.
+
 ## `v0.1.0-beta.2` (2026-12-20)
 
 Major built-in UI polish & localization release across **MC 1.20.1** and **MC 1.21.1**.
@@ -31,3 +37,4 @@ First public beta release of **Spatial Zone Rules Engine** (`minecraftica_zone_r
 - **Ecosystem Integration**:
   - Pure Java-ABI service bridge (`ZoneRulesServerService.worldFactsAt`) consumed directly by `Structural Collapse Engine` (`minecraftica_collapse`) for live safe-haven veto and gravity scaling.
   - Verified server + client compatibility alongside Valkyrien Skies 2, Create 6, Embeddium, Oculus, ModernFix, and FerriteCore on MC 1.20.1.
+

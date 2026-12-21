@@ -12,7 +12,7 @@
 
 ---
 
-## Visual Showcase · 实机画面 (`v0.1.0-beta.2` · MC 1.21.1)
+## Visual Showcase · 实机画面 (`v0.1.0-beta.3` · MC 1.21.1)
 
 | 3D Zone Wireframes & Localized Badges (3D 线框与精简中文铭牌) | Obsidian Bounds & Sliders Editor (黑曜石边界滑条配置界面) | Interactive Inline RGB Color Picker (内嵌式实时 RGB 调色器) |
 | :---: | :---: | :---: |
@@ -23,7 +23,7 @@
 ## Key Features · 核心特性
 
 - **Zero Dependencies (零前置单 JAR)**: Pure `javafml` single JAR with relocated internals — drop directly into `mods/`. **No Kotlin for Forge required.**
-- **Upgraded Built-In Obsidian Precision UI (`NEW in v0.1.0-beta.2` · 全新内置黑曜石界面)**:
+- **Upgraded Built-In Obsidian Precision UI (`NEW in v0.1.0-beta.3` · 全新内置黑曜石界面)**:
   - **In-World Interactive Blocks**: Place the admin **Zone Rules Controller (`场景规则控制器`)** or survival-craftable **Domain Rule Core (`领域规则核心`)** and right-click to edit live.
   - **Custom `ObsidianSlider` & Inline RGB Color Picker**: Zero thumb-over-text overlap, crisp bottom progress rails, live `#RRGGBB (R, G, B)` banner preview, dedicated R/G/B sliders, and 6 curated preset swatches for fog & ambient tinting.
   - **100% Bilingual Localization (`en_us` / `zh_cn`)**: Every bounds control, all 24 module parameters, enum options, and 3D world badges are fully localized.
@@ -75,11 +75,11 @@
 
 ---
 
-## Verified Compatibility Matrix (`v0.1.0-beta.2`)
+## Verified Compatibility Matrix (`v0.1.0-beta.3`)
 
 | Target | Loader & Java | Verified Scope |
 | :--- | :--- | :--- |
-| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server smoke + **17-mod server & 24-mod client co-load** (`Embeddium`, `Oculus`, `Valkyrien Skies 2`, `Create 6`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `minecraftica_collapse 0.1.0-beta.2`) |
+| **MC 1.20.1** | Forge `47.3.12` (Java 17) | Standalone server smoke + **17-mod server & 24-mod client co-load** (`Embeddium`, `Oculus`, `Valkyrien Skies 2`, `Create 6`, `Clockwork`, `Eureka`, `Kelvin`, `ModernFix`, `FerriteCore`, `minecraftica_collapse 0.1.0-beta.3`) |
 | **MC 1.21.1** | NeoForge `21.1.172` (Java 21) | Standalone server smoke + datapack reload + **L5 Built-In UI Visual QA (Scale 2 & compact Scale 3 `427×240`)** |
 
 ---
@@ -87,3 +87,4 @@
 ## License · 许可协议
 
 Copyright © 2026 Minecraftica Team. **All Rights Reserved.** See [LICENSE](LICENSE) for full terms (free for personal play, servers, and Modrinth/CurseForge modpacks).
+
