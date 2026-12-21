@@ -3,7 +3,7 @@
 **Modular, Opt-In Spatial Rule Zones, Built-In Obsidian UI with Inline RGB Picker, Priority Stacks & Custom Physics Regions for Minecraft 1.20.1 & 1.21.1**
 **模块化空间区域规则引擎：内置黑曜石配置界面与 RGB 调色器、复合区域、四层优先级叠栈、安全生存保护与重力/物理区（零前置单 JAR）**
 
-[![Latest Release](https://img.shields.io/github/v/release/Minecraftica/spatial-zone-rules?include_prereleases&label=Release)](https://github.com/Minecraftica/spatial-zone-rules/releases)
+[![Exhibition Portal](https://img.shields.io/badge/Portal-minecraftica.github.io-1D9A5C)](https://minecraftica.github.io) [![Latest Release](https://img.shields.io/github/v/release/Minecraftica/spatial-zone-rules?include_prereleases&label=Release)](https://github.com/Minecraftica/spatial-zone-rules/releases)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-4c9a2a)](https://github.com/Minecraftica/spatial-zone-rules/releases)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(No%20KFF)-0b7285)](#installation--安装方式)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-555555)](LICENSE)
