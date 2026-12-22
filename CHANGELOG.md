@@ -1,5 +1,24 @@
 # Changelog
 
+## `v0.1.0-beta.5` (2026-12-22)
+
+Physics Trilogy unification release introducing the **Shared Physical Material & Structural-Anchor SSOT**, **Unified Edit HUD SPI with Coordinate-Card Avoidance**, and **MC 26.3 Iris Opaque Wireframe Compatibility** across **MC 1.20.1, MC 1.21.1, and MC 26.3**.
+
+### Highlights / 更新亮点
+- **Data-Driven Physical Material & Anchor SSOT (`ZonePhysicalMaterials` · 统一物理材质目录)**:
+  - Added canonical packaged `physical_materials.json` (26 material profiles covering density/mass, yield, flexural strength, failure style, and natural terrain-anchor rules) identically across `1.20.1`, `1.21.1`, and `26.3`, backed by a bounded 4,096-entry zero-allocation warmed lookup cache.
+  - Added immutable datapack overrides (`data/<namespace>/zone_rules/physical_materials/*.json`) with fail-closed validation, plus an updated example datapack demonstrating live overrides.
+  - Added `/zrules material <query>` command to inspect material IDs or namespaced block IDs directly in-game.
+- **Unified Edit HUD SPI & Top-Left Coordinate-Card Avoidance (统一编辑 HUD 与避让布局)**:
+  - Added `ZoneClientPreviewRegistry.registerEditHudContributor` and `ZoneRulesClientRuntime.{isUnifiedEditHudActive, activeEditHudBottomY}` so companion physics mods (`Structural Collapse Engine v0.1.0-beta.4` and `Spatial Gravity Fields Engine v0.1.0-beta.1`) compose into one single clean Amber HUD banner instead of stacking duplicate edit pills.
+  - Added shared `ZoneClientHudLayout` ensuring top banners automatically avoid top-left coordinate cards (`[0..192, 0..40]`) and hide cleanly when F1 HUD hiding is toggled.
+- **MC 26.3 Iris Shaderpack Wireframe Compatibility**:
+  - Switched all MC `26.3` 3D wireframes to opaque `0xFF______` strokes with zero filled debug primitives, eliminating `Missing program minecraft:pipeline/lines_translucent_no_depth_write` and `debug_filled_box` issues under **Iris `1.11.7+mc26.3`**.
+- **Verification**:
+  - Passed all 3 real FML packaged-JAR server smokes (`MC 1.20.1` `9/9`, `MC 1.21.1` `8/8`, `MC 26.3` `8/8`), 0 Kotlin ABI leaks, Java 17 core bytecode (`major <= 61`), 141/141 matching bilingual keys, `MC 1.20.1` 17-mod co-load with `Structural Collapse v0.1.0-beta.4` (`10/10`), and `Spatial Gravity Fields v0.1.0-beta.1` co-load across `1.20.1` (`42/42`), `1.21.1` (`42/42`), and `26.3` (`37/37`).
+
+---
+
 ## `v0.1.0-beta.4` (2026-12-22)
 
 Major platform upgrade introducing **Universal Construction Edit Mode**, **Admin Builder Flight Assist**, and **Generic Addon Lifecycle & Client Preview SPIs** across **MC 1.20.1, MC 1.21.1, and MC 26.3**.
