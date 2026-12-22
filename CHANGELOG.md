@@ -1,10 +1,35 @@
 # Changelog
 
-## v0.1.0-beta.3 (2026-12-21)
+## `v0.1.0-beta.4` (2026-12-22)
+
+Major platform upgrade introducing **Universal Construction Edit Mode**, **Admin Builder Flight Assist**, and **Generic Addon Lifecycle & Client Preview SPIs** across **MC 1.20.1, MC 1.21.1, and MC 26.3**.
 
 ### Highlights / 更新亮点
-- **MC 26.3 Standalone Zero-Dep Support (NeoForge 26.3.0.102 · Java 25)**: Official standalone single JAR (minecraftica_zone_rules-0.1.0-beta.3+mc26.3-neoforge.jar) and MC 26.3 starter example datapack verified with real FML packaged-JAR server smoke (6/6 checks PASS, zero KFF / zero external Kotlin).
-- **Default Room-Aligned Box Volume + One-Click Box/Sphere Toggle (1.20.1 / 1.21.1 / 26.3)**: Both Scene Zone Controller and Domain Rule Core now default to room-aligned rectangular Box volumes (halfX / halfY / halfZ) with instant in-UI switching to Sphere (adius) and protocol v2 network sync.
+- **Universal Zone Edit Mode (`editMode` · 通用施工编辑模式)**:
+  - Module-agnostic construction freeze available on Zone Controllers, Survival Player Cores, command zones, and datapack zones across all three MC versions.
+  - Priority- and ownership-respecting rule suspension: Admin edit zones suspend themselves and lower-priority zones inside them (including gravity, ambient fog, gamerules, structural collapse, and any future third-party rule modules), while Survival Player Cores can only pause their own/same-owner rules and never bypass higher-priority Admin protections or mute another player's core.
+  - Distinct **Construction Amber** 3D wireframes (`AUTO`-visible within 48m), `[编辑中 · 规则已暂停]` badges, and a top HUD status pill while standing inside an active Edit Mode zone.
+- **Optional Admin Builder Flight Assist (`editBuilderAssist` · 管理员局部施工飞行辅助)**:
+  - Opt-in toggle strictly restricted to Admin/Official zones in Edit Mode (stripped server-side for Survival Player Cores).
+  - Grants authorized builders transient flight while inside the edit volume plus a bounded single-impact safe-landing grace upon stepping outside or disabling Edit Mode — zero inventory modifications and zero item-duplication risk.
+- **Generic Addon Extension SPIs (附属模组通用扩展接口)**:
+  - **Server Lifecycle SPI**: `ZoneRulesServerService.registerEditModeLifecycleListener` (`onEditModeEntered` / `onEditModeExited`) covering toggles, enable/disable transitions, block removal, command removal/clear, and datapack reloads, plus zero-allocation `isEditModeAt` / `isModuleSuspendedByEditMode` queries.
+  - **Client Preview SPI**: `ZoneClientPreviewRegistry.registerOverlayExtension` & `registerBadgeExtension` (module-scoped and `"*"` wildcard), dogfooded by built-in `spatial_physics` low/high-gravity directional arrows!
+- **New Commands & Protocol v4**:
+  - Added `/zrules edit <id|here> [on|off|toggle]` and `/zrules edit_assist <id> <on|off>`; updated `/zrules inspect` with explicit Edit Mode diagnostics.
+  - Protocol bumped to **v4** (syncing `editMode`, `editBuilderAssist`, and Player Core `ownerUuid` so client previews match server isolation 1:1). Update client and server together; pair with `Structural Collapse Engine v0.1.0-beta.3`.
+- **Verification**:
+  - Passed all 3 real FML packaged-JAR server smokes (`MC 1.20.1` `8/8`, `MC 1.21.1` `7/7`, `MC 26.3` `7/7`, 87 edit/lifecycle assertions total), 0 Kotlin ABI leaks, 138/138 bilingual keys, and `MC 1.20.1` 17-mod co-load smoke with `minecraftica_collapse 0.1.0-beta.3`.
+
+---
+
+## `v0.1.0-beta.3` (2026-12-21)
+
+### Highlights / 更新亮点
+- **MC 26.3 Standalone Zero-Dep Support (NeoForge 26.3.0.102 · Java 25)**: Official standalone single JAR (`minecraftica_zone_rules-0.1.0-beta.3+mc26.3-neoforge.jar`) and MC 26.3 starter example datapack verified with real FML packaged-JAR server smoke (6/6 checks PASS, zero KFF / zero external Kotlin).
+- **Default Room-Aligned Box Volume + One-Click Box/Sphere Toggle (1.20.1 / 1.21.1 / 26.3)**: Both Scene Zone Controller and Domain Rule Core now default to room-aligned rectangular Box volumes (`halfX` / `halfY` / `halfZ`) with instant in-UI switching to Sphere (`radius`) and protocol v2 network sync.
+
+---
 
 ## `v0.1.0-beta.2` (2026-12-20)
 
@@ -37,4 +62,3 @@ First public beta release of **Spatial Zone Rules Engine** (`minecraftica_zone_r
 - **Ecosystem Integration**:
   - Pure Java-ABI service bridge (`ZoneRulesServerService.worldFactsAt`) consumed directly by `Structural Collapse Engine` (`minecraftica_collapse`) for live safe-haven veto and gravity scaling.
   - Verified server + client compatibility alongside Valkyrien Skies 2, Create 6, Embeddium, Oculus, ModernFix, and FerriteCore on MC 1.20.1.
-
